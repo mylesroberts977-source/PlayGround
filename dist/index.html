@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#080a0d">
+  <title>SIREN: AFTER DARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Siren: After Dark game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Siren After Dark"><span class="brand-mark">S</span><span>SIREN<span class="brand-sub">AFTER DARK</span></span></a>
+      <div class="district"><span class="live-dot"></span><span id="district-name">GREYHAVEN / EAST WARD</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="hud" id="hud" hidden>
+      <div class="profile-panel glass">
+        <div class="avatar-wrap"><div class="avatar-icon" id="avatar-icon">♟</div><span class="rank-dot"></span></div>
+        <div class="profile-copy"><div class="profile-name" id="form-name">THE RUNNER</div><div class="level-line"><span>LVL</span><strong id="level">01</strong><span class="xp-mini" id="xp-label">0 / 100 XP</span></div><div class="xp-track"><i id="xp-fill"></i></div></div>
+      </div>
+      <div class="objective glass"><span class="objective-icon">◎</span><div><small>YOUR OBJECTIVE</small><strong id="objective-text">Scavenge abandoned cars</strong></div></div>
+      <div class="right-stack"><div class="threat glass"><span class="threat-eye">◉</span><div><small>THE HOLLOW IS</small><strong id="threat-state">SOMEWHERE NEARBY</strong></div><div class="threat-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="map-frame"><canvas id="minimap" width="120" height="120"></canvas><span class="map-label">EAST WARD <b>●</b></span></div></div>
+      <div class="bottom-left glass"><span class="moon">☾</span><div><small>NIGHTFALL</small><strong id="clock">02:17 AM</strong></div><span class="bottom-divider"></span><span class="weather">FOG <b>•••</b></span></div>
+      <div class="bottom-center" id="interaction" hidden><span class="keycap">E</span><span>HOLD TO SCAVENGE</span><span class="interact-progress"><i id="interact-fill"></i></span></div>
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><kbd class="wide">SHIFT</kbd><span>RUN</span></div>
+      <div class="ability-wrap"><div class="ability-key" id="ability-key">F</div><div><strong id="ability-name">SONIC PULSE</strong><small id="ability-status">READY</small></div></div>
+      <div class="mobile-controls" id="mobile-controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><div class="mobile-actions"><button id="mobile-run">RUN</button><button id="mobile-use">SCAVENGE</button><button id="mobile-ability">PULSE</button></div></div>
+    </section>
+    <section class="title-screen" id="title-screen">
+      <div class="title-left"><div class="eyebrow"><span></span> A CITY THAT SHOULD BE EMPTY</div><h1>SIREN<span>AFTER DARK</span></h1><p class="title-intro">The streets remember what happened here.<br>You’re about to become what haunts them.</p><button id="start-button" class="start-button"><span>ENTER THE CITY</span><b>→</b></button><div class="micro-copy">HEADPHONES RECOMMENDED <span>·</span> SURVIVE THE NIGHT</div></div>
+      <div class="title-right"><div class="signal">SIGNAL LOST <span>▮▮▯</span></div><div class="unlock-card"><div class="unlock-overline">YOUR TRANSFORMATION</div><div class="unlock-row"><span class="unlock-level">10</span><span class="unlock-name">PIPE HEAD</span><span class="unlock-lock" id="unlock-10">LOCKED</span></div><div class="unlock-row"><span class="unlock-level">30</span><span class="unlock-name">LIGHT HEAD</span><span class="unlock-lock" id="unlock-30">LOCKED</span></div><div class="unlock-row"><span class="unlock-level">45</span><span class="unlock-name">SIREN HEAD</span><span class="unlock-lock" id="unlock-45">LOCKED</span></div><div class="unlock-foot">45 LEVELS. ONE WAY OUT.</div></div></div>
+      <div class="title-bottom"><span>GREYHAVEN, 02:17 AM</span><span>FIELD REPORT 001 — NO SURVIVORS</span><span>WASD TO MOVE&nbsp; · &nbsp;E TO SCAVENGE</span></div>
+    </section>
+    <section class="event-toast" id="event-toast" aria-live="polite"></section>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="game-over" id="game-over" hidden><div class="eyebrow">SIGNAL LOST</div><h2>THE CITY<br>KEPT YOU.</h2><p id="death-copy">Somewhere, a siren starts to sing.</p><button id="restart-button" class="start-button"><span>TRY AGAIN</span><b>↻</b></button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
